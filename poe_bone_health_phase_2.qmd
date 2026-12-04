@@ -728,10 +728,10 @@ per_patient_tbl %>%
 
 ```
 
-Using this per patient profit per month and an estimation of Customer Acquisition Cost (CAC), we can compare lifetime value (LTV) to acquisition cost. With 97% monthly persistence, the average patient stays on treatment for about 33 months (1 / (1 - 0.97)). With a CAC of $100, OsteoGuard generates an LTV of approximately $315 per patient. This gives an LTV:CAC ratio of about 3.2, meaning every dollar spent acquiring a patient is projected to return about $3.15 in profit under the current assumptions.
+Using this per patient profit per month and an estimation of Customer Acquisition Cost (CAC), we can compare lifetime value (LTV) to acquisition cost. With 97% monthly persistence, the average patient stays on treatment for about 33 months (1 / (1 - 0.97)). With a CAC of $100, OsteoGuard generates an LTV of approximately $315 per patient. This gives an LTV:CAC ratio of 3.15, meaning every dollar spent acquiring a patient is projected to return about $3.15 in profit under the current assumptions.
 
 ```{r}
-# CAC:LTV
+# LTV:CAC
 # Known values
 monthly_profit <- price_per_month - costprice_per_month         # $ per patient
 avg_treatment_months <- 1 / (1 - monthly_persistence)  # ~33.3 months, implied by 97% monthly persistence
@@ -751,7 +751,7 @@ financial_summary <- data.frame(
                 "Profit per Patient per Month",
                 "Average Treatment Duration (months)",
                 "Lifetime Value (LTV)",
-                "CAC:LTV Ratio"),
+                "LTV:CAC Ratio"),
   Value = c(CAC,
             monthly_profit,
             round(avg_treatment_months, 1),
