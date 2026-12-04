@@ -734,7 +734,7 @@ Using this per patient profit per month and an estimation of Customer Acquisitio
 # CAC:LTV
 # Known values
 monthly_profit <- 9.45         # $ per patient
-avg_treatment_months <- 60     # 5 years
+avg_treatment_months <- 1 / (1 - monthly_persistence)  # ~33.3 months, implied by 97% monthly persistence
 CAC <- 100                      # assumed per patient acquisition cost
 
 
