@@ -735,7 +735,7 @@ Using this per patient profit per month and an estimation of Customer Acquisitio
 # Known values
 monthly_profit <- price_per_month - costprice_per_month         # $ per patient
 avg_treatment_months <- 1 / (1 - monthly_persistence)  # ~33.3 months, implied by 97% monthly persistence
-CAC <- 100                      # assumed per patient acquisition cost
+
 
 
 # Calculate Lifetime Value
@@ -756,7 +756,7 @@ financial_summary <- data.frame(
             monthly_profit,
             round(avg_treatment_months, 1),
             round(LTV, 2),
-            round(CAC_LTV_ratio, 2))
+            round(LTV_CAC_ratio, 2))
 )
 
 # Display as a kable table
