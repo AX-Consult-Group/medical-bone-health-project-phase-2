@@ -728,21 +728,21 @@ per_patient_tbl %>%
 
 ```
 
-Using this per patient profit per month and an estimation of Customer Acquisition Cost (CAC) we can calculate the ratio of cost to lifetime value (LTV). The financial summary indicates that with a CAC of $100 and an average treatment duration of 60 months, OsteoGuard generates an LTV of approximately $567 per patient. This produces a strong CAC:LTV ratio (5.67), suggesting that for every dollar spent acquiring a patient, the therapy is projected to return about $5.67 in profit — highlighting solid commercial potential under the current assumptions.
+Using this per patient profit per month and an estimation of Customer Acquisition Cost (CAC), we can compare lifetime value (LTV) to acquisition cost. With 97% monthly persistence, the average patient stays on treatment for about 33 months (1 / (1 - 0.97)). With a CAC of $100, OsteoGuard generates an LTV of approximately $315 per patient. This gives an LTV:CAC ratio of 3.15, meaning every dollar spent acquiring a patient is projected to return about $3.15 in gross margin (about $2.15 after acquisition costs) under the current assumptions.
 
 ```{r}
-# CAC:LTV
+# LTV:CAC
 # Known values
-monthly_profit <- 9.45         # $ per patient
-avg_treatment_months <- 60     # 5 years
-CAC <- 100                      # assumed per patient acquisition cost
+monthly_profit <- price_per_month - costprice_per_month         # $ per patient
+avg_treatment_months <- 1 / (1 - monthly_persistence)  # ~33.3 months, implied by 97% monthly persistence
+
 
 
 # Calculate Lifetime Value
 LTV <- monthly_profit * avg_treatment_months
 
-# Calculate CAC:LTV ratio
-CAC_LTV_ratio <- LTV / CAC
+# Calculate LTV:CAC Ratio
+LTV_CAC_ratio <- LTV / CAC
 
 
 # Build a data frame
@@ -751,12 +751,12 @@ financial_summary <- data.frame(
                 "Profit per Patient per Month",
                 "Average Treatment Duration (months)",
                 "Lifetime Value (LTV)",
-                "CAC:LTV Ratio"),
+                "LTV:CAC Ratio"),
   Value = c(CAC,
             monthly_profit,
-            avg_treatment_months,
+            round(avg_treatment_months, 1),
             round(LTV, 2),
-            round(CAC_LTV_ratio, 2))
+            round(LTV_CAC_ratio, 2))
 )
 
 # Display as a kable table
