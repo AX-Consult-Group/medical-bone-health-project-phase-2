@@ -14,12 +14,11 @@ format:
     code-tools: true
     toc: true
     toc-depth: 3
-    output-dir: docs
 ---
 
 ```{r}
 library(pacman)
-p_load(magrittr, tidyverse, psych, dplyr, ggplot2, haven, janitor, readxl, writexl, knitr, kableExtra, scales, tibble, tidyr, patchwork, ggrepel)
+p_load(magrittr, tidyverse, haven, knitr, kableExtra, scales, patchwork)
 ```
 
 ### Background
@@ -103,7 +102,7 @@ ggplot(pie_data, aes(ymax = ymax, ymin = ymin, xmax = 4, xmin = 3, fill = group)
   coord_polar(theta = "y", clip = "off")+
   theme_void() +
   labs(
-    title = "Phase 1 Study Population Breakdown: Osteoporosis Risk (N = 3107)",
+    title = paste0("Phase 1 Study Population Breakdown: Osteoporosis Risk (N = ", total_count, ")"),
     fill = "Group"
   )+ 
   theme(
@@ -174,7 +173,7 @@ assumptions_tbl <- tribble(
   "Fracture risk", "Relative risk", "0.71", "Karpf et al., 1997",
   "Directly implied by published incidence values; simple and interpretable for simulation.",
   "Fracture risk", "Simulation horizon", "2-year proxy using multi-year trial evidence", "Portfolio modelling assumption",
-  "Pragmatic approximation for a prototype: uses published cumulative incidence as a 2-year proxy with sensitivity checks planned.",
+  "Pragmatic approximation for a prototype: uses published cumulative incidence as a 2-year proxy (sensitivity checks not yet performed).",
 
   # Adherence
   "Adherence", "High adherence proportion", "40%", "Hui et al., 2017; Fatoye et al., 2019",
@@ -566,7 +565,7 @@ commercial_assumptions_tbl <- tribble(
   "Estimation of manufacturing cost based on limited available information.",
   
  # Uptake & market penetration
-  "Initial adoption (Month 1)",
+  "Patients on treatment at launch (before Month 0)",
   "10,000 patients",
   "Modeled starting point for simulation",
   "Reflects a realistic early adoption starting population for a new therapy.",
@@ -582,7 +581,7 @@ commercial_assumptions_tbl <- tribble(
   "Slightly optimistic monthly uptake (~8-10% per year) under an aggressive screening program.",
   
   "Market share ramp",
-  "8% → 20% over 5 years",
+  "~5% → ~18.5% over 5 years (ceiling 20%)",
   "Modeled assumption",
   "Gradual adoption of the drug among new starts; logistic ramp reflects early adoption and plateau.",
   
@@ -633,7 +632,7 @@ kbl(
 
 The commercial simulation projects patient uptake, market penetration, and financial outcomes for a hypothetical oral weekly bisphosphonate targeting high-risk, unscreened U.S. adults. The model scales from the estimated 38 million adults aged ≥20 who are currently high-risk but not captured under existing age-based screening criteria, of which approximately 50% are realistically treatable (~19 million). 
 
-Monthly patient starts are initialized at 10,000, reflecting a conservative early adoption launch, and new patient uptake is modeled as a fraction of the remaining untreated pool (0.8% per month), adjusted for the drug’s logistic market share ramp from 8% to 20% over 5 years. Active patients are updated monthly using a persistence factor of 97% per month (~70% annual retention), reflecting real-world discontinuation rates for oral bisphosphonates. Revenue is calculated as active patients multiplied by the monthly treatment price ($10.49), while costs combine manufacturing ($1.04 per patient per month) and one-time customer acquisition costs ($100 per new patient). The simulation horizon is 5 years, and adoption is assumed to increase gradually before plateauing at 50% of the eligible treatable population. This approach provides a data-driven estimate of the addressable market, demonstrating how expanded screening and optimized treatment adoption could translate into measurable economic impact over a realistic commercial rollout period.
+The model starts with 10,000 patients already on treatment, reflecting a conservative early adoption launch. New patient uptake is modeled as a fraction of the remaining untreated pool (0.8% per month), adjusted for the drug’s logistic market share ramp from about 5% to about 18.5% over 5 years (ceiling 20%). Active patients are updated monthly using a persistence factor of 97% per month (~70% annual retention), reflecting real-world discontinuation rates for oral bisphosphonates. Revenue is calculated as active patients multiplied by the monthly treatment price ($10.49), while costs combine manufacturing ($1.04 per patient per month) and one-time customer acquisition costs ($100 per new patient). The simulation horizon is 5 years, and adoption is assumed to increase gradually, with OsteoGuard’s share of new treatment starts approaching a ceiling of 20%, within a treatable pool of about 19 million (50% of the 38 million missed high-risk adults). This approach provides a data-driven estimate of the addressable market, demonstrating how expanded screening and optimized treatment adoption could translate into measurable economic impact over a realistic commercial rollout period.
 
 ```{r}
 # Simulating commercial dataset
@@ -643,7 +642,6 @@ months <- 0:60                    # 5 years
 addressable_pool <- 0.5*38000000  # 50% of 38M
 start_patients <- 10000           # assumption of realistic starting point
 monthly_conversion <- 0.008       # 0.8% of untreated pool per month
-initial_share <- 0.08
 max_share <- 0.20
 share_ramp_speed <- 0.06           # logistic ramp
 monthly_persistence <- 0.97       # ~70% annual
@@ -697,15 +695,15 @@ commercial_df <- commercial_df %>%
 ```
 
 #### Analysis
-The commercial analysis quantifies projected market performance of OsteoGuard over key time points. Using the estimated addressable population of 38 million, treatment uptake, and pricing assumptions, this summary focuses on captured patients, revenue, costs, and profit at months 1, 12, 24, 36, 48, and 60.
+The commercial analysis quantifies projected market performance of OsteoGuard over key time points. Using the treatable population of about 19 million (50% of the 38 million missed high-risk adults), treatment uptake, and pricing assumptions, this summary focuses on captured patients, revenue, costs, and profit at months 1, 12, 24, 36, 48, and 60.
 
-The per-patient monthly economics for OsteoGuard are shown below. Each patient generates approximately $10.49 in revenue per month, with an estimated manufacturing and distribution cost of $1.04, resulting in a monthly profit of $9.45 per patient excluding acquisition costs. These figures highlight the strong unit economics of the therapy, providing a foundation for projecting cumulative revenue and profit as treatment uptake grows.
+The per-patient monthly economics for OsteoGuard are shown below. Each patient generates approximately $10.49 in revenue per month, with an estimated manufacturing cost of $1.04, resulting in a monthly profit of $9.45 per patient excluding acquisition costs. These figures highlight the strong unit economics of the therapy, providing a foundation for projecting cumulative revenue and profit as treatment uptake grows.
 ```{r}
 # Monthly economics per patient
 # Define per-patient monthly economics
 per_patient_tbl <- tibble(
   `Parameter` = c("Monthly revenue per patient", 
-                  "Monthly manufacturing/distribution cost per patient", 
+                  "Monthly manufacturing cost per patient", 
                   "Monthly profit per patient"),
   `Value ($)` = c(price_per_month, costprice_per_month, price_per_month - costprice_per_month)
 )
@@ -747,10 +745,10 @@ LTV_CAC_ratio <- LTV / CAC
 
 # Build a data frame
 financial_summary <- data.frame(
-  Parameter = c("Customer Acquisition Cost (CAC)",
-                "Profit per Patient per Month",
+  Parameter = c("Customer Acquisition Cost (CAC, $)",
+                "Profit per Patient per Month ($)",
                 "Average Treatment Duration (months)",
-                "Lifetime Value (LTV)",
+                "Lifetime Value (LTV, $)",
                 "LTV:CAC Ratio"),
   Value = c(CAC,
             monthly_profit,
@@ -762,7 +760,7 @@ financial_summary <- data.frame(
 # Display as a kable table
 kable(financial_summary, 
       caption = "Financial Summary for OsteoGuard Phase 2 Simulation",
-      col.names = c("Metric", "Value ($)"),
+      col.names = c("Metric", "Value"),
       align = c("l","r"))
 
 
@@ -772,7 +770,7 @@ kable(financial_summary,
 
 This table presents the projected commercial performance of the new bisphosphonate therapy over a 5-year horizon at selected key months (1, 12, 24, 36, 48, 60). 
 
- At the start of the simulation, the active patient population is approximately 24,877, generating $260,957 in monthly revenue, though total costs of $825,110 result in an initial loss of $564,152. 
+ At month 1, the active patient population is approximately 24,877, generating $260,957 in monthly revenue, though total costs of $825,110 result in an initial loss of $564,152. 
  
  By the end of the first year (month 12), active patients grow to 111,691, with revenue reaching $1.17 million and losses reduced to just $79,039. 
  
@@ -806,7 +804,7 @@ Revenue (dark purple line) steadily increases as the patient base grows, reachin
 
 Costs (lighter purple line) rise initially due to both manufacturing expenses and one-time customer acquisition costs (CAC), then plateau around $2.2 million as new patient starts slow and the active patient pool stabilizes.
 
-Profit (medium purple line) starts negative due to upfront CAC investments but steadily improves, crossing into profitability between months 20 and 25. By year 5, projected profit approaches $2.5 million.
+Profit (medium purple line) starts negative due to upfront CAC investments but steadily improves, crossing into profitability around month 14, early in the second year. By year 5, projected profit approaches $2.5 million.
 
 The model reflects realistic commercial dynamics: early losses driven by onboarding costs, gradual patient uptake, and treatment persistence leading to sustained revenue growth. The cost plateau demonstrates diminishing acquisition expenses as market saturation approaches. Overall, the therapy achieves profitability within approximately two years, with strong profit growth through year five, supporting a compelling economic case for expanding osteoporosis treatment to previously under-identified missed high-risk populations.
 
@@ -853,7 +851,7 @@ Hui, R. L., Adams, A. L., Niu, F., Ettinger, B., Yi, D. K., Chandra, M., & Lo, J
 
 Karpf, D. B., Shapiro, D. R., Seeman, E., Ensrud, K. E., Johnston, C. C., Jr, Adami, S., Harris, S. T., Santora, A. C., 2nd, Hirsch, L. J., Oppenheimer, L., & Thompson, D. (1997). Prevention of nonvertebral fractures by alendronate. A meta-analysis. Alendronate Osteoporosis Treatment Study Groups. JAMA, 277(14), 1159–1164.
 
-Pharmaceutical drug prices and trends for ALENDRONATE SODIUM. (2026). Deep Knowledge on Small-Molecule Drugs and the Global Patents Covering Them. https://www.drugpatentwatch.com/p/drug-price/drugname/ALENDRONATE%2BSODIUM)
+Pharmaceutical drug prices and trends for ALENDRONATE SODIUM. (2026). Deep Knowledge on Small-Molecule Drugs and the Global Patents Covering Them. https://www.drugpatentwatch.com/p/drug-price/drugname/ALENDRONATE%2BSODIUM
 
 “Popular Bisphosphonates List, Drug Prices and Medication Information.” GoodRx, 2024, www.goodrx.com/classes/bisphosphonates.
 

@@ -71,7 +71,7 @@ All simulated datasets are generated within the repository for reproducibility.
 
 ## How to view the report
 
-The full rendered report will be available via **GitHub Pages**:
+The full rendered report is available via **GitHub Pages**:
 
 https://ax-consult-group.github.io/medical-bone-health-project-phase-2/poe_bone_health_phase_2.html
 
@@ -81,27 +81,19 @@ https://ax-consult-group.github.io/medical-bone-health-project-phase-2/poe_bone_
 
 The analysis was conducted in R using the following packages:
 
+- **Package loading**  
+  - pacman  
+
 - **Data manipulation & pipelines**  
   - magrittr  
-  - tidyverse  
-  - dplyr  
-  - tibble  
-  - janitor  
-  - tidyr  
-  - patchwork  
+  - tidyverse (includes dplyr, tidyr, tibble and ggplot2)  
 
-- **Data import & export**  
+- **Data import**  
   - haven  
-  - readxl  
-  - writexl  
-
-- **Analysis & utilities**  
-  - psych  
-  - scales   
 
 - **Visualisation & reporting**  
-  - ggplot2  
-  - ggrepel  
+  - patchwork  
+  - scales  
   - knitr  
   - kableExtra  
 
