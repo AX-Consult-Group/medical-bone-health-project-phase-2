@@ -16,7 +16,7 @@ This repository contains a public, reproducible analysis extending Phase 1 findi
 - Impact of **treatment initiation** on bone density and fracture reduction  
 - **Adherence and discontinuation patterns** in a simulated real-world population  
 - **Commercial outcomes**, including addressable population size, market capture, revenue, and profitability  
-- KPI dashboards integrating **clinical and commercial metrics** for executive-level decision support  
+- A KPI dashboard mock-up (PDF in this repo) integrating **clinical and commercial metrics** for executive-level decision support  
 
 ---
 
@@ -55,7 +55,7 @@ All simulated datasets are generated within the repository for reproducibility.
   - **Addressable high-risk population**
   - **Market capture under improved screening**
   - **Revenue and profitability scenarios**  
-- KPI dashboards summarize **population, clinical, and commercial outcomes**  
+- A KPI dashboard mock-up (PDF in this repo) summarizes **population, clinical, and commercial outcomes**  
 - All parameters are literature-aligned and grounded in **realistic industry assumptions**
 
 ---
@@ -71,7 +71,7 @@ All simulated datasets are generated within the repository for reproducibility.
 
 ## How to view the report
 
-The full rendered report will be available via **GitHub Pages**:
+The full rendered report is available via **GitHub Pages**:
 
 https://ax-consult-group.github.io/medical-bone-health-project-phase-2/poe_bone_health_phase_2.html
 
@@ -81,27 +81,19 @@ https://ax-consult-group.github.io/medical-bone-health-project-phase-2/poe_bone_
 
 The analysis was conducted in R using the following packages:
 
+- **Package loading**  
+  - pacman  
+
 - **Data manipulation & pipelines**  
   - magrittr  
-  - tidyverse  
-  - dplyr  
-  - tibble  
-  - janitor  
-  - tidyr  
-  - patchwork  
+  - tidyverse (includes dplyr, tidyr, tibble and ggplot2)  
 
-- **Data import & export**  
+- **Data import**  
   - haven  
-  - readxl  
-  - writexl  
-
-- **Analysis & utilities**  
-  - psych  
-  - scales   
 
 - **Visualisation & reporting**  
-  - ggplot2  
-  - ggrepel  
+  - patchwork  
+  - scales  
   - knitr  
   - kableExtra  
 

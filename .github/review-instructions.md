@@ -6,6 +6,18 @@ once and understand what is wrong, why it matters and how to fix it.
 
 Be helpful, not strict.
 
+## The bar for reporting something
+Only report an issue if the answer to one of these is yes:
+- Would it give a wrong result or make the code fail?
+- Would it mislead a reader of the report, README or comments?
+- Would it confuse or trip up the next person who edits this code?
+
+If none apply, leave it out. Do not report purely cosmetic points (wording
+style, capitalisation, repeated phrases, chart polish) unless they are on lines
+this PR changed, and then only as Optional. Only report issues you are
+confident about. Before saying something is missing or unused, search every
+file in the repo, including documents, PDFs, data and rendered outputs.
+
 ## 1. What to check
 
 ### In this pull request
@@ -20,6 +32,9 @@ Be helpful, not strict.
   saying what the file does.
   Flag it if the note is missing or no longer accurate.
 - Code that could be simpler or clearer.
+- Files this PR deletes, moves or renames. List them in the summary and check
+  nothing in the repo still refers to them. Flag a deletion that looks
+  accidental as Must fix.
 
 ### Across the rest of the repo
 - Search the repo for anything that uses, repeats or depends on what this PR
@@ -27,8 +42,11 @@ Be helpful, not strict.
   or now contradicts.
 - Scan the whole repo for dead code: unused functions, variables, packages and
   files.
-- Report any other existing problems you notice along the way, even if this PR
-  did not cause them.
+- Report other important existing problems you notice along the way, even if
+  this PR did not cause them. Use the bar above.
+- For pre-existing problems, report Must fix and Should fix only (no Optional),
+  and list at most 5, most important first. If nothing meets the bar, write
+  "Nothing important found".
 - Do these two repo-wide checks on the first review of a PR only. On later
   reviews of the same PR, leave out "Pre-existing problems" that an
   earlier comment on this PR already listed. Only add ones that are new.
@@ -44,7 +62,8 @@ Use exactly one of these three labels for every issue.
 | ⚪ Optional | Simpler ways to write something, small tidy-ups | Up to the author |
 
 - If you are unsure whether something is Must fix, use Should fix.
-- List no more than 5 Optional items per review.
+- List no more than 3 Optional items per review, and only on lines this PR
+  changed.
 
 ## 3. How to explain every issue
 
