@@ -1,14 +1,14 @@
-# Claude PR review - runs on every non-draft PR, follows review-instructions.md
+# Claude PR review - runs when a PR is opened or updated and posts a clear review (never blocks merging)
 name: Claude Code Review
 
-# Trigger - new PRs, new pushes to a PR, drafts marked ready
+# Trigger - PR opened, new pushes to an open PR, reopened, draft marked ready
 on:
   pull_request:
     types: [opened, synchronize, ready_for_review, reopened]
 
 jobs:
-  review:
-    # Skip drafts
+  claude-review:
+    # Skip drafts - they get reviewed once marked ready
     if: github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     permissions:
@@ -17,12 +17,12 @@ jobs:
       issues: read
       id-token: write
     steps:
-      # Checkout - gives Claude the repo to read
+      # Checkout - gives Claude the whole repo to scan
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
 
-      # Review - Claude reads the diff and posts comments
+      # Review - Claude reviews the PR and repo, posts comments and a summary
       - uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
