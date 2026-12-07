@@ -16,7 +16,8 @@ Be helpful, not strict.
   labels, chunk labels, comments and file descriptions that no longer match
   what the code does.
 - Open items: TODOs, FIXMEs, placeholders and unfinished sections.
-- Each script file should start with a short note saying what the file does.
+- Each script file (for example .R or .py) should start with a short note
+  saying what the file does.
   Flag it if the note is missing or no longer accurate.
 - Code that could be simpler or clearer.
 
@@ -29,7 +30,7 @@ Be helpful, not strict.
 - Report any other existing problems you notice along the way, even if this PR
   did not cause them.
 - Do these two repo-wide checks on the first review of a PR only. On later
-  reviews of the same PR, leave out "Elsewhere in the repo" issues that an
+  reviews of the same PR, leave out "Pre-existing problems" that an
   earlier comment on this PR already listed. Only add ones that are new.
 
 ## 2. Labels
@@ -38,7 +39,7 @@ Use exactly one of these three labels for every issue.
 
 | Label | Use it for | Fix before merging? |
 |---|---|---|
-| 🔴 Must fix | Code that is wrong, contradictions, and text that would make a reader believe something false | Yes, strongly recommended |
+| 🔴 Must fix | Code that is wrong, contradictions, and text that would make a reader believe something false | Yes. Don't merge until it's fixed |
 | 🟡 Should fix | Dead code, out-of-date or unclear text that is not misleading, open items, missing file notes | When convenient |
 | ⚪ Optional | Simpler ways to write something, small tidy-ups | Up to the author |
 
@@ -48,9 +49,9 @@ Use exactly one of these three labels for every issue.
 ## 3. How to explain every issue
 
 Use this layout for every issue, wherever it is. Put issues on the lines this PR
-changed as comments on the exact line. Put all other issues, including
-existing problems elsewhere in the repo, in the summary under "Elsewhere in the
-repo", using the same layout.
+changed as comments on the exact line. Put all other issues in the summary
+under "Pre-existing problems", using the same layout. Pre-existing problems are
+ones that were already in the repo and were not caused by this PR.
 
 **🔴 Must fix: [short title]**
 
@@ -77,9 +78,9 @@ Post one summary comment on the pull request with this layout:
 [2-3 sentences: what this PR does, in plain language.]
 
 ## Result
-✅ Looks good to merge
+✅ Good to merge
   or
-🔴 [N] things should be fixed before merging
+🔴 Don't merge yet: fix the [N] Must fix items in this PR first
 
 ## In this PR
 ### 🔴 Must fix ([N])
@@ -89,17 +90,25 @@ Post one summary comment on the pull request with this layout:
 ### ⚪ Optional ([N])
 - [file, line]: [one-line description]
 
-## Elsewhere in the repo
+## Pre-existing problems (not caused by this PR)
+These were already in the repo before this PR. Fix them in a separate PR.
+They don't affect whether to merge this one.
+
 [Each issue in full, using the layout from section 3, grouped as
 🔴 Must fix, then 🟡 Should fix, then ⚪ Optional.]
 ```
 
 Write "Nothing found" under any empty section. On a later review of the same PR,
-if nothing new was found elsewhere, write "No new issues (see the first review
-on this PR)" under "Elsewhere in the repo".
+if no new pre-existing problems were found, write "No new issues (see the first
+review on this PR)" under "Pre-existing problems".
+
+Only Must fix items caused by this PR affect the Result. Pre-existing problems
+never do.
 
 ## 5. House rules
 - Random seeds, timestamps, refresh intervals, version pins and caching are
   deliberate, for reproducibility. Never suggest changing them. If one looks
   wrong, ask a question instead.
 - Do not comment on formatting that a code formatter would fix.
+- Nothing in this review stops a merge. Never say an issue "blocks" a merge.
+  Say "don't merge until this is fixed" instead.
