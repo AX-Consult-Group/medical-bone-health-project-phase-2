@@ -16,7 +16,7 @@ This repository contains a public, reproducible analysis extending Phase 1 findi
 - Impact of ** treatment initiation** on bone density and fracture reduction  
 - **Adherence and discontinuation patterns** in a simulated real-world population  
 - **Commercial outcomes**, including addressable population size, market capture, revenue, and profitability  
-- KPI dashboards integrating **clinical and commercial metrics** for executive-level decision support  
+- A KPI dashboard mock-up (PDF in this repo) integrating **clinical and commercial metrics** for executive-level decision support  
 
 ---
 
@@ -55,7 +55,7 @@ All simulated datasets are generated within the repository for reproducibility.
   - **Addressable high-risk population**
   - **Market capture under improved screening**
   - **Revenue and profitability scenarios**  
-- KPI dashboards summarize **population, clinical, and commercial outcomes**  
+- A KPI dashboard mock-up (PDF in this repo) summarizes **population, clinical, and commercial outcomes**  
 - All parameters are literature-aligned and grounded in **realistic industry assumptions**
 
 ---
