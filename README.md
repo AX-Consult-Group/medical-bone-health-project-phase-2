@@ -13,7 +13,7 @@ This repository contains a public, reproducible analysis extending Phase 1 findi
 ## What this analysis shows
 
 - Simulated **clinical outcomes** for high-risk individuals receiving OsteoGuard vs control  
-- Impact of ** treatment initiation** on bone density and fracture reduction  
+- Impact of **treatment initiation** on bone density and fracture reduction  
 - **Adherence and discontinuation patterns** in a simulated real-world population  
 - **Commercial outcomes**, including addressable population size, market capture, revenue, and profitability  
 - KPI dashboards integrating **clinical and commercial metrics** for executive-level decision support  
