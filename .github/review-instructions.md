@@ -25,10 +25,12 @@ Be helpful, not strict.
   changed (code, text and rendered outputs). Flag anything this change breaks
   or now contradicts.
 - Scan the whole repo for dead code: unused functions, variables, packages and
-  files. Do this on the first review of a PR only. If you have already listed
-  it in an earlier comment on this PR, do not repeat it.
+  files.
 - Report any other existing problems you notice along the way, even if this PR
   did not cause them.
+- Do these two repo-wide checks on the first review of a PR only. On later
+  reviews of the same PR, leave out "Elsewhere in the repo" issues that an
+  earlier comment on this PR already listed. Only add ones that are new.
 
 ## 2. Labels
 
@@ -92,7 +94,9 @@ Post one summary comment on the pull request with this layout:
 🔴 Must fix, then 🟡 Should fix, then ⚪ Optional.]
 ```
 
-Write "Nothing found" under any empty section.
+Write "Nothing found" under any empty section. On a later review of the same PR,
+if nothing new was found elsewhere, write "No new issues (see the first review
+on this PR)" under "Elsewhere in the repo".
 
 ## 5. House rules
 - Random seeds, timestamps, refresh intervals, version pins and caching are
